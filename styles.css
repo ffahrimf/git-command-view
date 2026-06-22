@@ -1,0 +1,77 @@
+/* Custom Fonts Registration */
+@font-face {
+    font-family: 'Array-Regular';
+    src: url('./fonts/Array-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SF-Pro-Display-Regular';
+    src: url('./fonts/SF-Pro-Display-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Liquid Gradient Animation Background */
+.liquid-bg {
+    background: linear-gradient(120deg, #f0f4ff, #e5e9fc, #fff0f5, #e0ebff);
+    background-size: 400% 400%;
+    animation: liquidFlow 15s ease-in-out infinite alternate;
+}
+
+@keyframes liquidFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Base Glassmorphism Utility */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Custom Selection Color */
+::selection {
+    background: rgba(99, 102, 241, 0.3);
+    /* Indigo-500 light */
+    color: #1e293b;
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.8);
+}
+
+/* Helper to temporarily disable CSS transitions during animations */
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+    transition: none !important;
+    animation: none !important;
+}

@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Git Command Mastery</title>
+
+    <meta name="description"
+        content="Kumpulan referensi perintah Git dari level dasar hingga *advanced*. Salin perintah dengan satu klik.">
+    <meta name="keywords"
+        content="Git Command Mastery, Git, Git Command, Git Commands, Git Command List, Git Command Reference, Git Command Basic, Git Command Advanced">
+    <meta name="author" content="gitcommandmastery.vercel.app">
+    <meta name="robots" content="index, follow">
+
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="styles.css">
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'code': ['Array-Regular', 'monospace'],
+                        'sans': ['SF-Pro-Display-Regular', 'sans-serif'],
+                    },
+                    colors: {
+                        glass: 'rgba(255, 255, 255, 0.45)',
+                        glassBorder: 'rgba(255, 255, 255, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="no-transitions liquid-bg min-h-screen text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <div
+        class="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-blue-300/30 blur-[100px] pointer-events-none">
+    </div>
+    <div
+        class="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-pink-300/30 blur-[120px] pointer-events-none">
+    </div>
+
+    <div class="container mx-auto px-4 py-12 relative z-10 max-w-6xl">
+
+        <header
+            class="glass-panel rounded-3xl p-8 mb-12 text-center shadow-xl border border-glassBorder backdrop-blur-xl">
+            <div
+                class="inline-block px-4 py-1 mb-4 rounded-full bg-white/50 border border-white/60 text-sm font-semibold text-indigo-600 tracking-wider">
+                VERSION CONTROL
+            </div>
+            <h1 class="text-5xl md:text-6xl font-code text-slate-900 mb-4 tracking-tight">
+                Git Command <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-pink-500">Mastery</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                Kumpulan referensi perintah Git dari level dasar hingga *advanced*. Salin perintah dengan satu klik.
+            </p>
+        </header>
+
+        <main id="git-container" class="space-y-12">
+
+            <section>
+                <h2 class="section-title text-3xl font-code text-slate-800 mb-6 flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm shadow-inner">01</span>
+                    Setup & Configuration
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-indigo-700 break-all">git config --global user.name "Nama"
+                            </h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-indigo-600 transition-colors shrink-0 ml-2"
+                                data-code='git config --global user.name "Nama"' aria-label="Copy code">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengatur nama pengguna global Anda.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-indigo-700 break-all">git config --global user.email
+                                "email"</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-indigo-600 transition-colors shrink-0 ml-2"
+                                data-code='git config --global user.email "email"'>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengatur email pengguna global Anda.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-indigo-700 break-all">git config --list</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-indigo-600 transition-colors shrink-0 ml-2"
+                                data-code="git config --list">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat semua konfigurasi Git yang aktif.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-indigo-700 break-all">git init</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-indigo-600 transition-colors shrink-0 ml-2"
+                                data-code="git init">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membuat/menginisialisasi repositori Git baru
+                            di folder lokal.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-indigo-700 break-all">git clone [url_repo]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-indigo-600 transition-colors shrink-0 ml-2"
+                                data-code="git clone ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menyalin (cloning) repositori remote ke
+                            komputer lokal.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title text-3xl font-code text-slate-800 mb-6 flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center text-sm shadow-inner">02</span>
+                    Basic Workflow
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-sky-700 break-all">git status</h3>
+                            <button class="copy-btn text-slate-400 hover:text-sky-600 transition-colors shrink-0 ml-2"
+                                data-code="git status">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat status perubahan file (tracked vs
+                            untracked).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-sky-700 break-all">git add [nama_file]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-sky-600 transition-colors shrink-0 ml-2"
+                                data-code="git add ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menambahkan file spesifik ke area staging.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-sky-700 break-all">git add .</h3>
+                            <button class="copy-btn text-slate-400 hover:text-sky-600 transition-colors shrink-0 ml-2"
+                                data-code="git add .">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menambahkan SEMUA file yang berubah ke area
+                            staging.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-sky-700 break-all">git commit -m "msg"</h3>
+                            <button class="copy-btn text-slate-400 hover:text-sky-600 transition-colors shrink-0 ml-2"
+                                data-code='git commit -m "pesan"'>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menyimpan perubahan dari staging ke riwayat
+                            (commit).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-sky-700 break-all">git commit -am "msg"</h3>
+                            <button class="copy-btn text-slate-400 hover:text-sky-600 transition-colors shrink-0 ml-2"
+                                data-code='git commit -am "pesan"'>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menambahkan file yang terlacak dan langsung
+                            commit dalam 1 perintah.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-sky-700 break-all">git log</h3>
+                            <button class="copy-btn text-slate-400 hover:text-sky-600 transition-colors shrink-0 ml-2"
+                                data-code="git log">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menampilkan riwayat commit secara lengkap.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-sky-700 break-all">git log --oneline</h3>
+                            <button class="copy-btn text-slate-400 hover:text-sky-600 transition-colors shrink-0 ml-2"
+                                data-code="git log --oneline">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menampilkan riwayat commit ringkas (satu baris
+                            per commit).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-sky-700 break-all">git log --graph --oneline --all</h3>
+                            <button class="copy-btn text-slate-400 hover:text-sky-600 transition-colors shrink-0 ml-2"
+                                data-code="git log --graph --oneline --all">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menampilkan riwayat commit berbentuk grafik
+                            percabangan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title text-3xl font-code text-slate-800 mb-6 flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center text-sm shadow-inner">03</span>
+                    Branching & Merging
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git branch</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git branch">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat daftar branch lokal yang tersedia.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git branch -a</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git branch -a">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat semua branch (baik lokal maupun di
+                            remote/cloud).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git branch [nama_branch]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git branch ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membuat branch baru.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git checkout [nama_branch]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git checkout ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Berpindah ke branch lain.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git checkout -b [nama_branch]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git checkout -b ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membuat branch baru dan langsung berpindah ke
+                            sana.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git switch [nama_branch]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git switch ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Berpindah branch (perintah modern alternatif
+                            checkout).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git switch -c [nama_branch]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git switch -c ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membuat dan pindah ke branch baru (alternatif
+                            checkout -b).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git merge [branch_sumber]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git merge ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menggabungkan kode dari branch sumber ke
+                            branch aktif saat ini.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git branch -d [nama_branch]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git branch -d ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menghapus branch lokal yang sudah digabungkan
+                            (merged).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-pink-700 break-all">git branch -D [nama_branch]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-pink-600 transition-colors shrink-0 ml-2"
+                                data-code="git branch -D ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menghapus paksa branch lokal meskipun belum
+                            digabungkan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title text-3xl font-code text-slate-800 mb-6 flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-sm shadow-inner">04</span>
+                    Remote Synchronization
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-purple-700 break-all">git remote add origin [url]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-purple-600 transition-colors shrink-0 ml-2"
+                                data-code="git remote add origin ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menghubungkan repositori lokal dengan
+                            repositori remote (GitHub/GitLab).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-purple-700 break-all">git remote -v</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-purple-600 transition-colors shrink-0 ml-2"
+                                data-code="git remote -v">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat daftar dan URL remote yang terhubung.
+                        </p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-purple-700 break-all">git remote set-url origin [url]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-purple-600 transition-colors shrink-0 ml-2"
+                                data-code="git remote set-url origin ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengubah URL repositori remote yang sudah ada.
+                        </p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-purple-700 break-all">git push origin [branch]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-purple-600 transition-colors shrink-0 ml-2"
+                                data-code="git push origin ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengirim commit dari branch lokal ke branch
+                            remote.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-purple-700 break-all">git push origin --delete [br]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-purple-600 transition-colors shrink-0 ml-2"
+                                data-code="git push origin --delete ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menghapus branch yang ada di repositori
+                            remote.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-purple-700 break-all">git fetch</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-purple-600 transition-colors shrink-0 ml-2"
+                                data-code="git fetch">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengambil riwayat/perubahan terbaru dari
+                            remote tanpa menggabungkannya.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-purple-700 break-all">git pull origin [branch]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-purple-600 transition-colors shrink-0 ml-2"
+                                data-code="git pull origin ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengambil (fetch) sekaligus menggabungkan
+                            (merge) kode remote ke lokal.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title text-3xl font-code text-slate-800 mb-6 flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-sm shadow-inner">05</span>
+                    Inspect & Compare
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-amber-700 break-all">git diff</h3>
+                            <button class="copy-btn text-slate-400 hover:text-amber-600 transition-colors shrink-0 ml-2"
+                                data-code="git diff">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat perbedaan file yang belum dimasukkan
+                            ke staging area.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-amber-700 break-all">git diff --staged</h3>
+                            <button class="copy-btn text-slate-400 hover:text-amber-600 transition-colors shrink-0 ml-2"
+                                data-code="git diff --staged">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat perbedaan file di staging area dengan
+                            commit terakhir.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-amber-700 break-all">git diff [b1] [b2]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-amber-600 transition-colors shrink-0 ml-2"
+                                data-code="git diff ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membandingkan perbedaan kode antara dua
+                            branch.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-amber-700 break-all">git blame [nama_file]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-amber-600 transition-colors shrink-0 ml-2"
+                                data-code="git blame ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat siapa yang mengubah setiap baris kode
+                            di file tersebut dan kapan.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-amber-700 break-all">git show [commit_id]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-amber-600 transition-colors shrink-0 ml-2"
+                                data-code="git show ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menampilkan detail perubahan spesifik pada
+                            suatu commit.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title text-3xl font-code text-slate-800 mb-6 flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-sm shadow-inner">06</span>
+                    Undo & Reset
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-rose-700 break-all">git checkout -- [nama_file]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-rose-600 transition-colors shrink-0 ml-2"
+                                data-code="git checkout -- ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membatalkan perubahan lokal pada file yang
+                            belum di-stage.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-rose-700 break-all">git restore [nama_file]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-rose-600 transition-colors shrink-0 ml-2"
+                                data-code="git restore ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengembalikkan file ke kondisi commit terakhir
+                            (perintah modern).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-rose-700 break-all">git reset HEAD [nama_file]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-rose-600 transition-colors shrink-0 ml-2"
+                                data-code="git reset HEAD ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengeluarkan file dari staging area (unstage)
+                            agar tidak ikut di-commit.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-rose-700 break-all">git reset --soft [commit_id]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-rose-600 transition-colors shrink-0 ml-2"
+                                data-code="git reset --soft ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mundur ke commit lama; perubahan file tetap
+                            aman di area staging.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-rose-700 break-all">git reset --mixed [commit_id]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-rose-600 transition-colors shrink-0 ml-2"
+                                data-code="git reset --mixed ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mundur ke commit lama; perubahan file aman di
+                            working directory (default).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-rose-700 break-all text-red-600 font-bold">git reset
+                                --hard [commit_id]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-rose-600 transition-colors shrink-0 ml-2"
+                                data-code="git reset --hard ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed"><strong class="text-red-500">MATIKAN/MUNDUR
+                                TOTAL:</strong> menghapus semua perubahan setelah commit tersebut (hati-hati!).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-rose-700 break-all">git revert [commit_id]</h3>
+                            <button class="copy-btn text-slate-400 hover:text-rose-600 transition-colors shrink-0 ml-2"
+                                data-code="git revert ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membatalkan efek commit tertentu dengan
+                            membuat commit baru (aman untuk remote).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-rose-700 break-all">git clean -fd</h3>
+                            <button class="copy-btn text-slate-400 hover:text-rose-600 transition-colors shrink-0 ml-2"
+                                data-code="git clean -fd">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menghapus semua file dan folder baru yang
+                            tidak terlacak (untracked).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title text-3xl font-code text-slate-800 mb-6 flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-sm shadow-inner">07</span>
+                    Stashing (Penyimpanan Sementara)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-orange-700 break-all">git stash</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-orange-600 transition-colors shrink-0 ml-2"
+                                data-code="git stash">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menyimpan sementara perubahan yang belum
+                            di-commit agar working directory bersih.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-orange-700 break-all">git stash list</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-orange-600 transition-colors shrink-0 ml-2"
+                                data-code="git stash list">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat daftar perubahan kode yang sedang
+                            di-stashed.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-orange-700 break-all">git stash pop</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-orange-600 transition-colors shrink-0 ml-2"
+                                data-code="git stash pop">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengambil kembali perubahan terakhir dari
+                            stash dan menghapusnya dari daftar.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-orange-700 break-all">git stash apply</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-orange-600 transition-colors shrink-0 ml-2"
+                                data-code="git stash apply">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menerapkan perubahan dari stash tanpa
+                            menghapusnya dari daftar stash.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-orange-700 break-all">git stash drop</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-orange-600 transition-colors shrink-0 ml-2"
+                                data-code="git stash drop">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menghapus satu arsip penyimpanan stash
+                            tertentu.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-orange-700 break-all">git stash clear</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-orange-600 transition-colors shrink-0 ml-2"
+                                data-code="git stash clear">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menghapus seluruh daftar penyimpanan stash
+                            Anda.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title text-3xl font-code text-slate-800 mb-6 flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm shadow-inner">08</span>
+                    Advanced Commands
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git rebase [nama_branch]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git rebase ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Memindahkan pangkalan branch aktif ke ujung
+                            branch tujuan (merapikan riwayat).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git rebase -i HEAD~[jumlah]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git rebase -i HEAD~">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Rebase interaktif untuk menggabungkan (squash)
+                            atau mengedit pesan commit lama.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git cherry-pick [commit_id]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git cherry-pick ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengambil commit spesifik dari branch lain
+                            untuk dimasukkan ke branch aktif saat ini.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git tag [nama_tag]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git tag ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membuat penanda/tag versi pada commit saat ini
+                            (misal: v1.0.0).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git tag -a [tag] -m "msg"</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code='git tag -a  -m "pesan"'>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Membuat annotated tag dengan pesan rilis
+                            khusus.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git push origin --tags</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git push origin --tags">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengirim seluruh tag lokal yang dibuat ke
+                            repositori remote.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git reflog</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git reflog">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Melihat log aktivitas HEAD (sangat ampuh
+                            mencari commit yang hilang/terhapus).</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git submodule add [url]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git submodule add ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Memasukkan repositori Git lain ke dalam proyek
+                            sebagai submodule.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git submodule update --init
+                                --recursive</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git submodule update --init --recursive">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengambil dan memperbarui isi data dari
+                            seluruh submodule.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git bisect start</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git bisect start">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Memulai pelacakan bug secara biner pada
+                            riwayat commit.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git bisect bad</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git bisect bad">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menandai commit saat ini sebagai commit yang
+                            rusak/ada bug.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git bisect good [commit_id]</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git bisect good ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menandai commit lama yang diketahui masih
+                            berjalan normal/bebas bug.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git archive --format=zip HEAD >
+                                proy.zip</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git archive --format=zip HEAD > proy.zip">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengompresi source code aktif menjadi file ZIP
+                            tanpa menyertakan folder .git.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git fsck</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git fsck">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Memeriksa integritas, validitas, dan kesehatan
+                            database objek Git lokal.</p>
+                    </div>
+
+                    <div
+                        class="git-card glass-panel p-6 rounded-2xl border border-glassBorder shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-code text-lg text-emerald-700 break-all">git gc</h3>
+                            <button
+                                class="copy-btn text-slate-400 hover:text-emerald-600 transition-colors shrink-0 ml-2"
+                                data-code="git gc">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mengoptimalkan repo lokal dengan membersihkan
+                            file sampah (Garbage Collection).</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="mt-16 text-center text-sm text-slate-500 font-sans pb-8">
+            <p>Designed with Glassmorphism UI/UX Pro Max approach.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
